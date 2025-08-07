@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PDF Summarizer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 700px;
+            margin: auto;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+        input, select {
+            padding: 8px;
+            width: 100%;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .audio, .summary {
+            margin-top: 30px;
+            background-color: #f0f8ff;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>PDF Summarizer and Translator</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <label for="pdf_file">Upload PDF</label>
+        <input type="file" name="pdf_file" required>
+
+        <label for="start_page">Start Page</label>
+        <input type="number" name="start_page" placeholder="Leave blank for first page">
+
+        <label for="end_page">End Page</label>
+        <input type="number" name="end_page" placeholder="Leave blank for last page">
+
+        <label for="engine">Select TTS Engine</label>
+        <select name="engine" required>
+            <option value="gtts">gTTS (Online, multi-language)</option>
+            <option value="pyttsx3">pyttsx3 (Offline, English only)</option>
+        </select>
+
+        <label for="gender">Voice Gender (only for pyttsx3)</label>
+        <select name="gender">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+        </select>
+
+        <label for="speed">Speech Speed</label>
+        <input type="number" name="speed" value="150" required>
+
+        <label for="language">Translate to Language</label>
+        <input type="text" name="language" placeholder="en, te, hi, etc." required>
+
+        <label for="use_summary">Summarize?</label>
+        <select name="use_summary">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+
+        <button type="submit">Process PDF</button>
+    </form>
+
+    {% if summary_text %}
+        <div class="summary">
+            <h3>Summary Preview:</h3>
+            <p>{{ summary_text }}</p>
+            {% if summary_file %}
+                <a href="{{ url_for('download_file', filename=summary_file) }}">Download Summary</a>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {% if audio_file %}
+        <div class="audio">
+            <h3>Audio:</h3>
+            <audio controls>
+                <source src="{{ url_for('download_file', filename=audio_file) }}" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            <br>
+            <a href="{{ url_for('download_file', filename=audio_file) }}">Download Audio</a>
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>

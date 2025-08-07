@@ -1,0 +1,13 @@
+programming language and first released it in 1991 as Python  Python 2.0 was released in 2000.
+Python 3.0 was released on 3 December 2008, with some new semantics and changed syntax.
+least every Python release since (now unsupported) 3.5 has added some syntax to the language, 
+Python 3.13 currently receives full 
+the 'security support' phase), due to Python 3.8 reaching end-of-life.
+Security updates were expedited in 2021 , since all Python versions were insecure  because of 
+Python 
+Python 3.11 claims to be between 10 and 60% 
+Python 3.13 introduces more syntax for types, a new and improved interactive interpreter (REPL), 
+Python 3.13 introduces some change in behavior, i.e. new "well-defined semantics", fixing bugs 
+Python 3.13 introduces the experimental free-threaded build mode, which disables the Global 
+will be removed in Python 3.15 or 3.16.
+Since use of PGP has been criticized by security practitioners, Python is moving to 

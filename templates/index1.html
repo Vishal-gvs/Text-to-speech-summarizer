@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PDF to Audio Translator</title>
+</head>
+<body>
+  <h1>Upload PDF and Convert to Speech</h1>
+  <form action="/" method="POST" enctype="multipart/form-data">
+    <label>Upload PDF:</label>
+    <input type="file" name="pdf_file" accept=".pdf" required><br><br>
+
+    <label>Use Summary:</label>
+    <select name="use_summary">
+      <option value="yes">Yes</option>
+      <option value="no" selected>No</option>
+    </select><br><br>
+
+    <label>Translate to (language code e.g. en, hi, es):</label>
+    <input type="text" name="language" value="en"><br><br>
+
+    <label>Voice Engine:</label>
+    <select name="engine">
+      <option value="gtts">gTTS</option>
+      <option value="pyttsx3">pyttsx3</option>
+    </select><br><br>
+
+    <label>Gender (for pyttsx3):</label>
+    <select name="gender">
+      <option value="female" selected>Female</option>
+      <option value="male">Male</option>
+    </select><br><br>
+
+    <label>Speed (pyttsx3 only):</label>
+    <input type="number" name="speed" value="150"><br><br>
+
+    <button type="submit">Generate Audio</button>
+  </form>
+
+  {% if audio_file %}
+    <h2>Audio Output</h2>
+    <audio controls>
+      <source src="{{ url_for('static', filename='audio/' + audio_file) }}" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+    <br><br>
+    <a href="{{ url_for('download_file', filename=audio_file) }}">Download Audio</a>
+  {% endif %}
+</body>
+</html>

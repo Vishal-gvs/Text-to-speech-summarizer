@@ -1,0 +1,14 @@
+Python 3.13 currently receives full 
+the 'security support' phase), due to Python 3.8 reaching end-of-life.
+Python 3.10 added the | union type operator and the match and case keywords (for 
+Python 
+Python 3.11 claims to be between 10 and 60% 
+Python 3.13 introduces more syntax for types, a new and improved interactive interpreter (REPL), 
+concurrently, that latter feature enabled with python3.13t or python3.13t.exe.
+Python 3.13 introduces some change in behavior, i.e. new "well-defined semantics", fixing bugs 
+Python 3.13 introduces the experimental free-threaded build mode, which disables the Global 
+enables better exploitation of multi-core CPUs. By allowing multiple threads to run Python code 
+will be removed in Python 3.15 or 3.16.
+Since use of PGP has been criticized by security practitioners, Python is moving to 
+Python 3.14 is now in alpha 3; regarding possible change to annotations: "In Python 3.14, from 
+Python 3.15 will "Make UTF-8 mode default", the mode exists in all current Python versions, but 
